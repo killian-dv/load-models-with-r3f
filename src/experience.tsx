@@ -3,6 +3,7 @@ import { Perf } from "r3f-perf";
 import { Suspense } from "react";
 import { Hamburger } from "./components/hamburger";
 import { Placeholder } from "./components/placeholder";
+import { Fox } from "./components/fox";
 
 export const Experience = () => {
   return (
@@ -22,6 +23,7 @@ export const Experience = () => {
       <Suspense fallback={<Placeholder position-y={0.5} scale={[2, 3, 2]} />}>
         <Hamburger scale={0.35} />
       </Suspense>
+      <Fox />
 
       <mesh
         receiveShadow
