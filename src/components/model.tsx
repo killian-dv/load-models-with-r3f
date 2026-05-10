@@ -1,13 +1,9 @@
-import { useLoader } from "@react-three/fiber";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { useGLTF } from "@react-three/drei";
 
 export const Model = () => {
-  const model = useLoader(GLTFLoader, "/hamburger.glb", (loader) => {
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath("/draco/");
-    loader.setDRACOLoader(dracoLoader);
-  });
+  const model = useGLTF("/hamburger-draco.glb");
 
   return <primitive object={model.scene} scale={0.35} />;
 };
+
+useGLTF.preload("/hamburger-draco.glb");
