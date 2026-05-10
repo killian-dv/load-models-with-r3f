@@ -1,16 +1,10 @@
 import { OrbitControls } from "@react-three/drei";
-import { useLoader } from "@react-three/fiber";
 import { Perf } from "r3f-perf";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { Suspense } from "react";
+import { Model } from "./components/model";
+import { Placeholder } from "./components/placeholder";
 
 export const Experience = () => {
-  const model = useLoader(GLTFLoader, "/hamburger-draco.glb", (loader) => {
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath("/draco/");
-    loader.setDRACOLoader(dracoLoader);
-  });
-
   return (
     <>
       <Perf position="top-left" />
@@ -20,7 +14,9 @@ export const Experience = () => {
       <directionalLight castShadow position={[1, 2, 3]} intensity={4.5} />
       <ambientLight intensity={1.5} />
 
-      <primitive object={model.scene} scale={0.35} />
+      <Suspense fallback={<Placeholder position-y={0.5} scale={[2, 3, 2]} />}>
+        <Model />
+      </Suspense>
 
       <mesh
         receiveShadow
